@@ -1,0 +1,10 @@
+# AutoLedger — free/open-source dependencies only
+google-generativeai>=0.8.0   # Gemini free-tier LLM (extraction + categorization)
+pdfplumber>=0.11.0           # PDF text extraction
+fpdf2>=2.7.9                 # Generate sample invoice PDFs
+pandas>=2.2.0                # Data wrangling + reconciliation
+rapidfuzz>=3.9.0             # Fuzzy vendor/payee matching
+openpyxl>=3.1.2              # Excel ledger output
+python-dotenv>=1.0.1         # Load GEMINI_API_KEY from .env
+streamlit>=1.36.0            # Demo web UI
+plotly>=5.22.0               # Spend-by-category chart in the UI

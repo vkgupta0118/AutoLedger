@@ -1,0 +1,11 @@
+# AutoLedger Streamlit theme — clean, light, finance-credible.
+# Swiss-minimal look: deep trustworthy blue on near-white, high contrast.
+[theme]
+primaryColor = "#1D4ED8"             # deep blue — buttons, focus, active tab
+backgroundColor = "#F8FAFC"          # near-white app background
+secondaryBackgroundColor = "#FFFFFF" # cards / widgets surface
+textColor = "#0F172A"                # slate-900 body text (>= 4.5:1 contrast)
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
