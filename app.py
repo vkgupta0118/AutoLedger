@@ -49,14 +49,14 @@ st.set_page_config(page_title="AutoLedger", page_icon="🧾", layout="wide")
 
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* App font — but NEVER touch Material icon spans: they render icons via
    font ligatures, so overriding their font shows raw text like "upload". Icon
    spans carry translate="no" / data-testid="stIconMaterial" — exclude both. */
 html, body,
 [data-testid="stAppViewContainer"] *:not([data-testid="stIconMaterial"]):not([translate="no"]):not(.material-icons):not([class*="material-symbols"]) {{
-    font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
 }}
 
 /* hide default Streamlit chrome for a clean recording */
@@ -67,6 +67,7 @@ header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
 div[data-testid="stMetric"] {{
     background: #FFFFFF;
     border: 1px solid {BORDER};
+    border-top: 3px solid {BLUE};
     border-radius: 12px;
     padding: 18px 20px 14px 20px;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -80,7 +81,7 @@ div[data-testid="stMetric"] [data-testid="stMetricLabel"] p {{
     text-transform: uppercase; letter-spacing: 0.04em;
 }}
 div[data-testid="stMetric"] [data-testid="stMetricValue"] {{
-    color: {INK}; font-weight: 700;
+    color: {INK}; font-weight: 700; font-variant-numeric: tabular-nums;
 }}
 
 /* tabs: quiet by default, blue underline when active */
@@ -98,6 +99,10 @@ div.stButton > button[kind="primary"]:hover {{ filter: brightness(1.08); }}
 
 /* section headers */
 h3 {{ color: {INK}; font-weight: 700; letter-spacing: -0.01em; }}
+
+@media (prefers-reduced-motion: reduce) {{
+    * {{ transition: none !important; animation: none !important; }}
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -323,7 +328,7 @@ with tab_summary:
         fig.update_layout(
             height=380, margin=dict(l=0, r=10, t=8, b=0),
             plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-            font=dict(family="IBM Plex Sans, sans-serif", color=INK, size=13),
+            font=dict(family="Plus Jakarta Sans, sans-serif", color=INK, size=13),
             xaxis=dict(gridcolor=BORDER, zeroline=False, tickprefix="$",
                        tickformat=",.0f",
                        range=[0, float(by_cat.max()) * 1.18]),  # room for labels
