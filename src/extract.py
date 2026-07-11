@@ -68,12 +68,30 @@ INVOICE TEXT:
 # ---------------------------------------------------------------------------
 _model = None
 _gemini_unavailable = False
+_forced_offline = False
+
+
+def force_offline(flag: bool = True) -> None:
+    """Skip Gemini entirely (drives the app's "Offline mode" toggle).
+
+    categorize.py shares _get_model(), so forcing here covers both stages.
+    """
+    global _forced_offline
+    _forced_offline = flag
+    if flag:
+        logger.info("Gemini forced OFFLINE — deterministic fallbacks in use.")
+
+
+def gemini_configured() -> bool:
+    """True if a real-looking API key is present in the environment."""
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    return bool(key) and key != "your_api_key_here"
 
 
 def _get_model():
     """Create the Gemini model client once; return None if unavailable."""
     global _model, _gemini_unavailable
-    if _gemini_unavailable:      # circuit breaker (e.g. daily quota gone)
+    if _forced_offline or _gemini_unavailable:  # toggle / circuit breaker
         return None
     if _model is not None:
         return _model

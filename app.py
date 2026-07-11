@@ -23,7 +23,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.ingest import ingest_invoices
-from src.extract import extract_invoice_fields
+from src.extract import extract_invoice_fields, force_offline, gemini_configured
 from src.categorize import categorize_all
 from src.reconcile import load_bank_transactions, reconcile
 from src.report import build_summary, write_reports
@@ -141,6 +141,8 @@ with col_run:
     run_clicked = st.button("Run AutoLedger", type="primary", width="stretch")
     source = "uploaded files" if (up_pdfs or up_bank) else "bundled sample data"
     st.caption(f"Will process: **{source}**")
+    offline = st.toggle("Offline mode (no API calls)",
+                        value=not gemini_configured())
 
 
 def _resolve_inputs() -> tuple[Path, Path]:
@@ -173,7 +175,7 @@ def run_pipeline_with_progress(invoice_dir: Path, bank_csv: Path) -> dict:
     extracted = []
     for i, doc in enumerate(ingested):
         progress.progress(5 + int(55 * (i + 1) / len(ingested)),
-                          text=f"Extracting with Gemini... {doc['filename']}")
+                          text=f"Extracting invoice fields... {doc['filename']}")
         fields = extract_invoice_fields(doc["raw_text"])
         if fields:
             extracted.append({"filename": doc["filename"], **fields})
@@ -181,7 +183,7 @@ def run_pipeline_with_progress(invoice_dir: Path, bank_csv: Path) -> dict:
         st.error("Extraction produced no usable invoices.")
         st.stop()
 
-    progress.progress(72, text="Categorizing expenses (single batched Gemini call)...")
+    progress.progress(72, text="Categorizing expenses...")
     categorize_all(extracted)
 
     progress.progress(88, text="Reconciling against bank transactions...")
@@ -198,6 +200,7 @@ def run_pipeline_with_progress(invoice_dir: Path, bank_csv: Path) -> dict:
 
 
 if run_clicked:
+    force_offline(offline)
     invoice_dir, bank_csv = _resolve_inputs()
     st.session_state["results"] = run_pipeline_with_progress(invoice_dir, bank_csv)
 
@@ -345,5 +348,5 @@ with tab_summary:
 st.markdown(f"<hr style='margin:24px 0 10px 0; border:none; "
             f"border-top:1px solid {BORDER};'>"
             f"<div style='color:{MUTED}; font-size:0.85rem;'>AutoLedger demo — "
-            f"outputs saved to <code>output/</code> · powered by Gemini "
-            f"(free tier)</div>", unsafe_allow_html=True)
+            f"outputs saved to <code>output/</code></div>",
+            unsafe_allow_html=True)
