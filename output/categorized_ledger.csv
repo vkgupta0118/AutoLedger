@@ -1,0 +1,19 @@
+invoice_number,invoice_date,vendor_name,category,total_amount,currency,due_date,status,matched_txn_id,paid_amount,paid_date,amount_diff,filename
+INV-2025-1018,2025-06-02,Lumen Sign & Print Studio,Marketing,841.0,USD,2025-07-02,Unpaid,,,,,INV-2025-1018_lumen.pdf
+INV-2025-1003,2025-06-02,CloudLedger Software Inc.,Software,3588.0,USD,2025-07-02,Matched,TXN-9003,3588.0,2025-06-07,0.0,INV-2025-1003_cloudledger.pdf
+INV-2025-1017,2025-06-03,Fairway Office Realty LP,Rent,6800.0,USD,2025-07-03,Unpaid,,,,,INV-2025-1017_fairway.pdf
+INV-2025-1014,2025-06-04,Trellis CRM Technologies,Software,349.0,USD,2025-07-04,Discrepancy,TXN-9014,367.9,2025-06-10,18.9,INV-2025-1014_trellis.pdf
+INV-2025-1002,2025-06-05,Hartwell & Grange Legal LLP,Professional Fees,4750.0,USD,2025-07-05,Matched,TXN-9002,4750.0,2025-06-10,0.0,INV-2025-1002_hartwell.pdf
+INV-2025-1010,2025-06-05,SecureNet IT Solutions,Software,2490.0,USD,2025-07-05,Matched,TXN-9010,2490.0,2025-06-07,0.0,INV-2025-1010_securenet.pdf
+INV-2025-1008,2025-06-06,Summit Elevator Company,Maintenance,680.0,USD,2025-07-06,Matched,TXN-9008,680.0,2025-06-15,0.0,INV-2025-1008_summit.pdf
+INV-2025-1006,2025-06-09,BrightSpace Marketing Group,Marketing,3090.0,USD,2025-07-09,Matched,TXN-9006,3090.0,2025-06-17,0.0,INV-2025-1006_brightspace.pdf
+INV-2025-1007,2025-06-09,Keystone Title & Escrow Services,Professional Fees,775.0,USD,2025-07-09,Matched,TXN-9007,775.0,2025-06-14,0.0,INV-2025-1007_keystone.pdf
+INV-2025-1005,2025-06-10,Metro Power & Water Utility,Utilities,2288.7,USD,2025-07-10,Matched,TXN-9005,2288.7,2025-06-15,0.0,INV-2025-1005_metro.pdf
+INV-2025-1016,2025-06-15,Granite Roof & Exterior Repair,Maintenance,2875.0,USD,2025-07-15,Unpaid,,,,,INV-2025-1016_granite.pdf
+INV-2025-1013,2025-06-19,Riverstone Facility Cleaning Co.,Maintenance,980.0,USD,2025-07-19,Discrepancy,TXN-9013,945.0,2025-06-26,-35.0,INV-2025-1013_riverstone.pdf
+INV-2025-1015,2025-06-20,Beacon Travel Partners,Travel,2055.0,USD,2025-07-20,Unpaid,,,,,INV-2025-1015_beacon.pdf
+INV-2025-1001,2025-06-22,Sterling Property Management LLC,Maintenance,2735.0,USD,2025-07-22,Matched,TXN-9001,2735.0,2025-06-25,0.0,INV-2025-1001_sterling.pdf
+INV-2025-1011,2025-06-23,Cornerstone Insurance Brokers,Professional Fees,5240.0,USD,2025-07-23,Matched,TXN-9011,5240.0,2025-06-27,0.0,INV-2025-1011_cornerstone.pdf
+INV-2025-1004,2025-06-25,Apex HVAC & Mechanical Services,Maintenance,1486.0,USD,2025-07-25,Matched,TXN-9004,1486.0,2025-06-27,0.0,INV-2025-1004_apex.pdf
+INV-2025-1012,2025-06-25,Pinnacle Accounting Advisors,Professional Fees,1900.0,USD,2025-07-25,Matched,TXN-9012,1900.0,2025-07-03,0.0,INV-2025-1012_pinnacle.pdf
+INV-2025-1009,2025-06-25,UrbanEdge Landscaping & Grounds,Maintenance,1815.0,USD,2025-07-25,Matched,TXN-9009,1815.0,2025-07-01,0.0,INV-2025-1009_urbanedge.pdf
